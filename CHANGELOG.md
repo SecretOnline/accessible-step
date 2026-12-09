@@ -16,6 +16,12 @@ The versioning scheme is listed in the README.
 
 ## Unreleased - DATE
 
+## v2.4.2 - 2026-09-16
+
+### Updated
+
+* Updated to Minecraft 26.4
+
 ## v2.4.1 - 2026-09-26
 
 This release is mostly so that CurseForge puts the 26.3 release as the main file. Besides the small change mentioned below, this release is identical to v2.4.0
