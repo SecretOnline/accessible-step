@@ -16,68 +16,14 @@ on:
 permissions: {}
 
 jobs:
-  release-build:
-    name: Release build
-    runs-on: ubuntu-latest
+  release:
     permissions:
       contents: write
-    steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Gradle
-        uses: SecretOnline/minecraft-actions/setup-mod-gradle@966c22427d96c060199f3b84d57c3defdb8ad892 # v2.2.1
-
-      - name: Get deploy info
-        id: deploy-info
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          modrinth_project_id=$(grep '^modrinth_project_id=' gradle.properties | cut -d= -f2)
-          icon_url=$(curl -A "secret_online/mod-release (mc@secretonline.co)" "https://api.modrinth.com/v2/project/${modrinth_project_id}" | jq --raw-output ".icon_url")
-
-          echo "icon-url=$icon_url" >> "$GITHUB_OUTPUT"
-
-          # Also update the mod version in gradle
-          sed -i "s/^version=.*/version=${VERSION}/" gradle.properties
-
-      - name: Parse changelog
-        id: changelog
-        uses: release-flow/keep-a-changelog-action@74931dec7ecdbfc8e38ac9ae7e8dd84c08db2f32 # v3.0.0
-        with:
-          command: query
-          version: v${{ inputs.version }}
-          changelog: CHANGELOG.md
-
-      - name: Publish
-        env:
-          IS_RELEASE: ${{ inputs.is-release }}
-          RELEASE_NOTES: ${{ steps.changelog.outputs.release-notes }}
-          ICON_URL: ${{ steps.deploy-info.outputs.icon-url }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: ./gradlew publishMods
-
-      - name: Upload Fabric build artifacts
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: build-fabric
-          path: "fabric/build/libs/*.jar"
-          include-hidden-files: true
-          if-no-files-found: error
-
-      - name: Upload Neoforge build artifacts
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: build-neoforge
-          path: "neoforge/build/libs/*.jar"
-          include-hidden-files: true
-          if-no-files-found: error
+    uses: SecretOnline/minecraft-actions/.github/workflows/mod-release.yml@bfb40f18429a48d8997a7dad500e64702cc27d5e # v2.3.0
+    with:
+      version: ${{ inputs.version }}
+      is-release: ${{ inputs.is-release }}
+    secrets:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

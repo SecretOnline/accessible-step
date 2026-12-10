@@ -9,15 +9,8 @@ permissions: {}
 
 jobs:
   zizmor:
-    name: Static analysis
-    runs-on: ubuntu-latest
     permissions:
       security-events: write
       contents: read
       actions: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+    uses: SecretOnline/minecraft-actions/.github/workflows/shared-zizmor.yml@bfb40f18429a48d8997a7dad500e64702cc27d5e # v2.3.0

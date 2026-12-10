@@ -7,14 +7,21 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
       timezone: "Pacific/Auckland"
     groups:
+      minecraft-actions:
+        patterns:
+          - "SecretOnline/*"
       all:
         patterns:
           - "*"
+        exclude-patterns:
+          - "SecretOnline/*"
     cooldown:
-      default-days: 3
+      default-days: 7
+      exclude:
+        - "SecretOnline/*"
   - package-ecosystem: "gradle"
     directory: "/"
     schedule:
@@ -27,4 +34,4 @@ updates:
         patterns:
           - "*"
     cooldown:
-      default-days: 3
+      default-days: 7
