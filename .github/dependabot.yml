@@ -1,4 +1,8 @@
 version: 2
+registries:
+  fabric:
+    type: maven-repository
+    url: https://maven.fabricmc.net
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -10,15 +14,17 @@ updates:
         patterns:
           - "*"
     cooldown:
-      default-days: 7
+      default-days: 3
   - package-ecosystem: "gradle"
     directory: "/"
     schedule:
       interval: "monthly"
       timezone: "Pacific/Auckland"
+    registries:
+      - fabric
     groups:
       all:
         patterns:
           - "*"
     cooldown:
-      default-days: 7
+      default-days: 3
