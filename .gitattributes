@@ -6,6 +6,5 @@
 # Linux start script should use lf
 /gradlew        text eol=lf
 
-# Dependabot commits gradlew.bat with CRLF without applying these rules, so never convert it
 *.bat           -text
 
