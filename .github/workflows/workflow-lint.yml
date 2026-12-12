@@ -1,0 +1,16 @@
+name: Workflow lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  workflow-lint:
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+    uses: SecretOnline/minecraft-actions/.github/workflows/workflow-lint.yml@c78f695610a99229621dc7ee46d01ed2bdae4065 # v2.5.1
