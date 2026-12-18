@@ -13,4 +13,4 @@ jobs:
       security-events: write
       contents: read
       actions: read
-    uses: SecretOnline/minecraft-actions/.github/workflows/workflow-lint.yml@c78f695610a99229621dc7ee46d01ed2bdae4065 # v2.5.1
+    uses: SecretOnline/minecraft-actions/.github/workflows/workflow-lint.yml@07da70e0a1c75c22b6811652bf39c7bb57c4e194 # v2.8.0
